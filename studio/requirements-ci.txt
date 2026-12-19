@@ -1,0 +1,6 @@
+# Dùng cho GitHub Actions: KHÔNG cài Piper (VO lấy từ WAV cache đã commit trong studio/cache/tts/)
+pillow>=11.0
+numpy>=2.0
+scipy>=1.13
+opencv-python-headless>=4.10
+imageio-ffmpeg>=0.5

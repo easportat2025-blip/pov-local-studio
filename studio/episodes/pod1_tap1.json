@@ -1,0 +1,208 @@
+{
+  "id": "pod1_tap1",
+  "title": "POV: Bạn kẹt trong trận lũ quét miền Trung. Nước dâng 1 mét mỗi 10 phút. — Phần 1",
+  "fps": 30,
+  "voice": {
+    "engine": "piper",
+    "model": "voices/vi_VN-vais1000-medium.onnx",
+    "length_scale": 2.10,
+    "noise_scale": 0.55,
+    "noise_w_scale": 0.38,
+    "sentence_silence": 0.25,
+    "gain": 0.98
+  },
+  "pad_lead": 0.28,
+  "vo_gap": 0.34,
+  "pad_tail": 0.60,
+  "hud": {
+    "label": "CÒN LẠI",
+    "timer_start": 600,
+    "battery": 12,
+    "battery_text": "PIN 12%",
+    "x": 56,
+    "y": 300
+  },
+  "choice": {
+    "question": "BẠN CHỌN A HAY B?",
+    "show": 4.8,
+    "a": ["QUAY LẠI", "Tìm mẹ"],
+    "b": ["BƠI RA", "Chỗ ánh đèn"]
+  },
+  "scenes": [
+    {
+      "id": "s1_look_down",
+      "painter": "flood_look_down",
+      "pad_lead": 0.40,
+      "pad_tail": 0.70,
+      "min_duration": 4.2,
+      "vo": [
+        {
+          "text": "Nước đã ngập tới đầu gối.",
+          "cap": ["NƯỚC ĐÃ NGẬP", "*TỚI ĐẦU GỐI*"]
+        },
+        {
+          "text": "Và cứ mười phút, nó lại dâng thêm một mét.",
+          "cap": ["CỨ *MƯỜI PHÚT*", "DÂNG THÊM *1 MÉT*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.22},
+        {"type": "water", "gain": 0.16},
+        {"type": "drone", "gain": 0.10, "root": 55},
+        {"type": "thunder", "at": 0.6, "gain": 0.26}
+      ]
+    },
+    {
+      "id": "s2_look_around",
+      "painter": "flood_look_around",
+      "vo": [
+        {
+          "text": "Bạn ở một ngôi nhà cấp bốn ven đồi.",
+          "cap": ["NHÀ CẤP BỐN", "*VEN ĐỒI*"]
+        },
+        {
+          "text": "Điện mất từ bảy giờ tối.",
+          "cap": ["ĐIỆN MẤT", "TỪ *7 GIỜ TỐI*"]
+        },
+        {
+          "text": "Điện thoại còn mười hai phần trăm pin.",
+          "cap": ["ĐIỆN THOẠI CÒN", "*12% PIN*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.20},
+        {"type": "drone", "gain": 0.12, "root": 55},
+        {"type": "thunder", "at": 1.8, "gain": 0.34}
+      ]
+    },
+    {
+      "id": "s3_door_alley",
+      "painter": "flood_door_alley",
+      "vo": [
+        {
+          "text": "Loa phát thanh ngoài đầu ngõ vang lên:",
+          "cap": ["LOA PHÁT THANH", "*ĐẦU NGÕ*"]
+        },
+        {
+          "text": "Nước sông dâng nhanh, người dân di chuyển lên đồi cao.",
+          "cap": ["NƯỚC SÔNG *DÂNG NHANH*", "DI CHUYỂN LÊN *ĐỒI CAO*"]
+        },
+        {
+          "text": "Rồi tắt.",
+          "cap": ["RỒI *TẮT*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.26},
+        {"type": "water", "gain": 0.20},
+        {"type": "drone", "gain": 0.12, "root": 55},
+        {"type": "thunder", "at": 2.2, "gain": 0.30},
+        {"type": "splash", "at": 1.3, "gain": 0.14}
+      ]
+    },
+    {
+      "id": "s4_backyard_boat",
+      "painter": "flood_backyard_boat",
+      "vo": [
+        {
+          "text": "Sau nhà, chiếc thuyền nhỏ của bố đã bị nước cuốn lệch.",
+          "cap": ["THUYỀN NHỎ", "CỦA *BỐ*", "BỊ NƯỚC *CUỐN LỆCH*"]
+        },
+        {
+          "text": "Chỉ còn sợi dây buộc vào cột.",
+          "cap": ["CHỈ CÒN *SỢI DÂY*", "BUỘC VÀO CỘT"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.24},
+        {"type": "water", "gain": 0.18},
+        {"type": "drone", "gain": 0.14, "root": 55},
+        {"type": "thunder", "at": 3.0, "gain": 0.36}
+      ]
+    },
+    {
+      "id": "s5_hill_light",
+      "painter": "flood_hill_light",
+      "vo": [
+        {
+          "text": "Trên đồi, có ánh đèn pin ra hiệu.",
+          "cap": ["TRÊN ĐỒI", "ÁNH *ĐÈN PIN*"]
+        },
+        {
+          "text": "Nhưng giữa bạn và đồi là con dốc vừa sạt lở.",
+          "cap": ["CON DỐC", "VỪA *SẠT LỞ*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.22},
+        {"type": "drone", "gain": 0.14, "root": 55},
+        {"type": "thunder", "at": 1.5, "gain": 0.32},
+        {"type": "whoosh", "at": 3.0, "gain": 0.28, "length": 1.1}
+      ]
+    },
+    {
+      "id": "s6_phone",
+      "painter": "flood_phone",
+      "vo": [
+        {"text": "Điện thoại rung."},
+        {"text": "Tin nhắn từ em gái:"},
+        {"text": "Anh ơi, mẹ vẫn ở trong nhà."},
+        {"text": "Mẹ không chịu đi."}
+      ],
+      "rule": {
+        "header": "TIN NHẮN • EM GÁI",
+        "lines": ["MẸ KHÔNG CHỊU ĐI"],
+        "at": 7.15,
+        "dur": 3.05
+      },
+      "sfx": [
+        {"type": "rain", "gain": 0.14},
+        {"type": "ding", "at": 0.35, "gain": 0.55},
+        {"type": "tick", "gain": 0.06, "period": 1.0},
+        {"type": "heartbeat", "gain": 0.18, "bpm": 76},
+        {"type": "drone", "gain": 0.10, "root": 55}
+      ]
+    },
+    {
+      "id": "s7_kitchen_mother",
+      "painter": "flood_kitchen_mother",
+      "vo": [
+        {
+          "text": "Bạn quay vào. Nước đã tới ngực.",
+          "cap": ["BẠN *QUAY VÀO*", "NƯỚC TỚI *NGỰC*"]
+        },
+        {
+          "text": "Ở cửa bếp, bóng mẹ vẫn đứng đó, bên ngọn đèn dầu.",
+          "cap": ["BÓNG MẸ", "VẪN *ĐỨNG ĐÓ*", "BÊN *ĐÈN DẦU*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.12},
+        {"type": "water", "gain": 0.16},
+        {"type": "heartbeat", "gain": 0.30, "bpm": 82},
+        {"type": "drone", "gain": 0.16, "root": 55},
+        {"type": "thunder", "at": 2.0, "gain": 0.28}
+      ]
+    },
+    {
+      "id": "s8_door_knob",
+      "painter": "flood_door_knob",
+      "vo": [
+        {
+          "text": "Mười phút nữa, nước sẽ chạm mái.",
+          "cap": ["MƯỜI PHÚT NỮA", "NƯỚC *CHẠM MÁI*"]
+        },
+        {
+          "text": "Bạn quay lại tìm mẹ, hay bơi ra chỗ ánh đèn?",
+          "cap": ["QUAY LẠI *TÌM MẸ*", "HAY *BƠI RA*"]
+        }
+      ],
+      "sfx": [
+        {"type": "rain", "gain": 0.18},
+        {"type": "heartbeat", "gain": 0.32, "bpm": 92},
+        {"type": "drone", "gain": 0.20, "root": 48},
+        {"type": "thunder", "at": 0.25, "gain": 0.34}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Build tạm (audio WAV, timeline JSON, preview MP4, log)
+studio/build/
+
+# Render cuối: lấy từ GitHub Actions artifact/Release thay vì commit MP4 vào repo
+renders/*.mp4
+renders/*.wav
+renders/*.jpg
+renders/*.png
+!renders/.gitkeep
+
+# Model Piper 63 MB: tải bằng `python studio/setup_local.py` (không cần cho CI vì đã có WAV cache)
+studio/voices/*.onnx
+
+# Cache phụ của edge-tts
+studio/cache/tts/*.mp3
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

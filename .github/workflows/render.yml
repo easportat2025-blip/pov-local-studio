@@ -1,0 +1,95 @@
+name: Render episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "File JSON trong studio/episodes/ (vd pod1_tap1.json)"
+        required: true
+        default: "pod1_tap1.json"
+        type: string
+      preview:
+        description: "Render nháp 540x960 (nhanh hơn, CRF 28)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    paths:
+      - "studio/episodes/**.json"
+      - "studio/povlib/**.py"
+      - "studio/render.py"
+      - "studio/cache/tts/**.wav"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: studio/requirements-ci.txt
+
+      - name: Cài thư viện (không cần Piper — dùng WAV cache)
+        run: python -m pip install -r studio/requirements-ci.txt
+
+      - name: Render MP4
+        id: render
+        shell: bash
+        env:
+          EP_FILE: ${{ inputs.episode || 'pod1_tap1.json' }}
+          PREVIEW: ${{ inputs.preview || 'false' }}
+        run: |
+          set -euo pipefail
+          EP_FILE="${EP_FILE#studio/episodes/}"
+          EP_FILE="${EP_FILE#episodes/}"
+          if [ ! -f "studio/episodes/${EP_FILE}" ]; then
+            echo "::error::Không tìm thấy studio/episodes/${EP_FILE}"
+            exit 1
+          fi
+          EP_ID="${EP_FILE%.json}"
+          if [ "${PREVIEW}" = "true" ]; then
+            OUT="renders/${EP_ID}_preview.mp4"
+            python studio/render.py "episodes/${EP_FILE}" --preview --out "${OUT}"
+            SUFFIX="_preview"
+          else
+            OUT="renders/${EP_ID}.mp4"
+            python studio/render.py "episodes/${EP_FILE}" --out "${OUT}"
+            SUFFIX=""
+          fi
+          SIZE_MB=$(du -m "${OUT}" | cut -f1)
+          {
+            echo "out=${OUT}"
+            echo "id=${EP_ID}"
+            echo "suffix=${SUFFIX}"
+            echo "size_mb=${SIZE_MB}"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### Render xong: \`${OUT}\`"
+            echo ""
+            echo "- Kích thước: ${SIZE_MB} MB"
+            echo "- Tải MP4 ở mục **Artifacts** của lần chạy này (giữ 14 ngày)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact (MP4 + timeline)
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ steps.render.outputs.id }}${{ steps.render.outputs.suffix }}
+          path: |
+            ${{ steps.render.outputs.out }}
+            studio/build/${{ steps.render.outputs.id }}_timeline.json
+          if-no-files-found: error
+          retention-days: 14

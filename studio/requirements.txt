@@ -1,0 +1,14 @@
+# Chạy local — Python 3.10–3.12 (đã kiểm chứng trên Python 3.12.9 / Windows)
+pillow>=11.0
+numpy>=2.0
+scipy>=1.13
+opencv-python-headless>=4.10
+imageio-ffmpeg>=0.5
+
+# TTS local: chỉ bắt buộc khi tạo VO mới hoặc dùng --force-tts.
+# WAV cache trong studio/cache/tts/ đã đủ để render các tập hiện có mà không cần Piper.
+piper-tts>=1.9.2
+
+# Tuỳ chọn (không bắt buộc): fallback voice online khi đặt "engine": "edge" trong JSON.
+# Lưu ý ToS của Microsoft — cân nhắc trước khi dùng cho nội dung kiếm tiền.
+# edge-tts>=7.0
